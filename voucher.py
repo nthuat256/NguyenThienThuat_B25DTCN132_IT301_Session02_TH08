@@ -22,7 +22,8 @@ def make_big_vouchers(n):
 
 
 def issue(vouchers, code_text, value_text):
-    """Phát thêm voucher; mã trùng vẫn được phát. Lỗi thì lô giữ nguyên."""
+    """Phát thêm một voucher vào cuối lô (mã trùng vẫn được phát), trả về voucher. Lỗi (lô giữ nguyên):
+    "Mã voucher phải có 8 ký tự chữ hoặc số, bắt đầu bằng LZ", "Giá trị phải là 10, 20, 50 hoặc 100 (nghìn đồng)"."""
     code = str(code_text).strip().upper()
     if len(code) != 8 or not code.startswith("LZ") or not code.isalnum():
         raise ValueError("Mã voucher phải có 8 ký tự chữ hoặc số, bắt đầu bằng LZ")
